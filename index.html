@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="si"><head><meta charset="utf-8">
+<title>පීසා පෙත්තෙන් පරිමිතිය</title>
+<meta name="claude:search" content="Interactive Sinhala self-study lesson for grade 10 maths on the perimeter of circle sectors (කේන්ද්‍රික ඛණ්ඩයක පරිමිතිය). A learner changes a pizza slice with sliders, watches an ant walk its edge, opens worked examples step by step, and answers practice questions with hints, instant checking and full solutions. Bright yellow and tomato red pizza look. Also: arc length, sector perimeter, maths tutor page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&family=Yaldevi:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#211018);--ink:light-dark(#2a1420,#fff3dc);--sun:light-dark(#ffd03d,#4a2230);--soft:light-dark(#fff3cd,#331823);--red:light-dark(#c9271a,#ff8a70);--fill:light-dark(#ffb938,#c9791c);--line:light-dark(#2a1420,#fff3dc);--card:light-dark(#fff,#211018);--ok:light-dark(#1c6b34,#8fe0a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans Sinhala","Iskoola Pota",sans-serif;overflow-x:clip}
+section{padding:clamp(36px,5vw,68px) max(5vw,16px)}section>*{max-width:1120px;margin-inline:auto}
+h1,h2,h3{font-family:Yaldevi,"Noto Sans Sinhala",sans-serif;line-height:1.25;margin:0 0 14px;text-wrap:balance}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(27px,3.6vw,38px)}h3{font-size:21px}
+p{margin:0 0 14px;max-width:62ch}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:28px 44px;align-items:center}
+button,input{font:inherit;color:inherit}button{min-height:46px;padding:6px 18px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-weight:600;cursor:pointer}
+button.go,button[aria-pressed=true]{background:light-dark(#c9271a,#ff8a70);border-color:light-dark(#c9271a,#ff8a70);color:light-dark(#fff,#2a1420)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}.row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+svg{display:block;width:100%;height:auto}svg text{font:600 13px "Noto Sans Sinhala",sans-serif;fill:var(--ink)}
+.f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.3;margin:0 3px;font-size:.92em}.f>span:first-child{border-bottom:2px solid;padding:0 5px}
+.m{font-size:19px;font-weight:600;line-height:2.1}.y{background:var(--sun)}.s{background:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+label{display:block;font-weight:600}label output{color:var(--red);font-size:21px}input[type=range]{width:100%;height:44px;accent-color:light-dark(#c9271a,#ff8a70);margin:0}
+.sum{display:grid;grid-template-columns:1fr auto;gap:0 14px;margin:0 0 16px;font-weight:600}.sum>*{border-bottom:1px solid var(--line);padding:5px 0;margin:0}.sum dd{text-align:end}.sum .t{font-size:23px;border:0;color:var(--red)}
+#pz{max-width:500px;margin-inline:auto;overflow:visible}
+</style>
+<section class="y"><div class="two">
+<div><h1>පීසා පෙත්තක් වටේ දුර කීයද?</h1>
+<p>10 ශ්‍රේණිය · පරිමිතිය. පීසා පෙත්ත වෙනස් කරලා, කුහුඹුවා එය වටේ යවලා බලන්න. කුහුඹුවා යන මුළු දුර තමයි <b>පරිමිතිය</b>.</p>
+<label for="ang">කෝණය <output id="oa"></output></label><input id="ang" type="range" min="10" max="350" step="5" value="120">
+<label for="rad">අරය <output id="or"></output></label><input id="rad" type="range" min="7" max="21" step="3.5" value="21">
+<dl class="sum"><dt>පළමු කැපුම් දාරය (අරය)</dt><dd id="d1"></dd><dt>පිට දාරය (චාපය)</dt><dd id="d2"></dd><dt>දෙවන කැපුම් දාරය (අරය)</dt><dd id="d3"></dd><dt class="t">මුළු දුර (පරිමිතිය)</dt><dd class="t" id="d4"></dd></dl>
+<button class="go" id="walk">කුහුඹුවා යවන්න</button></div>
+<svg id="pz" viewBox="0 0 400 400" role="img" aria-label="කෝණය හා අරය වෙනස් කළ හැකි පීසා පෙත්තක්"></svg>
+</div></section>
+
+<style>nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);background:light-dark(#c9271a,#5d1c17)}nav a{flex:none;color:#fff;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:10px}nav a:hover{background:#0003}
+.sh{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:22px;margin-top:20px}.sh b{display:block}.sh svg{max-width:190px}</style>
+<nav aria-label="පාඩමේ කොටස්"><a href="#recap">මතක් කරගමු</a><a href="#parts">කොටස් අඳුරගමු</a><a href="#arc">චාප දිග</a><a href="#peri">පරිමිතිය</a><a href="#mix">හැඩ එකතු වුණාම</a><a href="#do">අභ්‍යාස</a><a href="#sum">සාරාංශය</a></nav>
+<section id="recap"><h2>පරිමිතිය කියන්නේ වටේ දුර</h2>
+<p>හැඩයක එක තැනකින් පටන් අරගෙන, දාරය දිගේම ගිහින්, ආයෙත් ඒ තැනටම එනකොට ගිය දුරයි. මේ හැඩ හතර ඔබ කලින් ඉගෙනගෙන තියෙනවා.</p>
+<div class="sh" id="shapes"></div></section>
+
+<section id="parts" class="s"><div class="two"><svg id="pf" viewBox="0 0 340 270" role="img" aria-label="කේන්ද්‍රික ඛණ්ඩයක කොටස්: අර දෙක, චාපය, කේන්ද්‍ර කෝණය"></svg>
+<div><h2>පීසා පෙත්තේ ගණිත නම “කේන්ද්‍රික ඛණ්ඩය”</h2>
+<p><b>අරය (r):</b> මැද සිට පිටට කපපු කෙළින් දාරය. පෙත්තකට මේවා <b>දෙකක්</b> තියෙනවා, දිගින් සමානයි.</p>
+<p><b>චාපය:</b> පිට පැත්තේ වක්‍ර දාරය. එහි දිගට කියන්නේ <b>චාප දිග</b>.</p>
+<p><b>කේන්ද්‍ර කෝණය (θ):</b> අර දෙක අතර කෝණය. පෙත්ත ලොකු වෙනකොට මේකත් ලොකු වෙනවා. “θ” කියවන්නේ “තීටා” කියලා. එය තවම නොදන්න කෝණයකට දාපු නමක් විතරයි.</p></div></div></section>
+
+<style>.bar{height:46px;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin:6px 0 4px}.bar i{display:block;height:100%;background:light-dark(#c9271a,#ff8a70);transition:width .5s}
+.fx{background:var(--sun);border-radius:16px;padding:16px 22px;font-size:clamp(20px,3vw,27px);font-weight:700;line-height:2;margin:18px auto}</style>
+<section id="arc"><h2>චාප දිග = මුළු වටයෙන් කොටසක්</h2>
+<div class="two"><div><p>මුළු පීසා එකේ වටේ දුර <b>2πr</b>. මුළු කෝණය <b>360°</b>. පෙත්ත පීසා එකෙන් කොපමණ කොටසක්ද, චාපයත් වටයෙන් ඒ කොටසමයි.</p>
+<p>කෝණයක් තෝරලා බලන්න:</p><div class="row" id="pre"></div><p class="m" id="fr" aria-live="polite"></p></div>
+<svg id="af" viewBox="0 0 240 180" style="max-width:400px;margin-inline:auto" role="img" aria-label="තෝරාගත් කෝණයට අදාළ පෙත්ත"></svg></div>
+<div><p style="margin:14px 0 0">මුළු වටය (2πr) කෙළින් දිග ඇරියොත්, රතු කොටස චාපයයි:</p><div class="bar"><i id="ba"></i></div></div>
+<div class="fx">චාප දිග = 2πr × <span class="f"><span>θ</span><span>360</span></span></div>
+<p>මේ පාඩමේ π වෙනුවට <span class="f"><span>22</span><span>7</span></span> ගන්නවා.</p>
+<h3 style="margin-top:34px">නිදසුන්: පියවරෙන් පියවර</h3><p>ඊළඟ පියවර බලන්න කලින්, ඒක මොකක් වෙයිද කියලා හිතන්න.</p><div class="ex" data-k="arc"></div></section>
+
+<style>.ex{display:grid;gap:26px}.e{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:14px 32px;padding-top:22px;border-top:2px solid var(--line)}.e ol{margin:0 0 14px;padding-left:26px}.e li{margin-bottom:8px}.e li[hidden]{display:none}.e .m{display:block}@media(max-width:600px){.e{grid-template-columns:minmax(0,1fr)}.e svg{max-width:240px}}</style>
+<section id="peri" class="s"><h2>පරිමිතියට අර දෙකත් එකතු කරන්න</h2>
+<p>කුහුඹුවා චාපය දිගේ විතරක් නෙවෙයි, කපපු දාර දෙක දිගෙත් යනවා. ඒ නිසා:</p>
+<div class="fx">පරිමිතිය = 2πr × <span class="f"><span>θ</span><span>360</span></span> + 2r</div>
+<p><b>බොහෝ දෙනෙක් වරද්දන තැන:</b> චාප දිග හොයලා නවතිනවා. ප්‍රශ්නයේ “පරිමිතිය” කියලා තිබුණොත් <b>+ 2r</b> අමතක කරන්න එපා. “චාප දිග” කියලා තිබුණොත් 2r එකතු කරන්නේ නෑ.</p>
+<div class="ex" data-k="peri" style="margin-top:26px"></div></section>
+
+<section id="mix"><div class="two"><div><h2>හැඩ එකතු වුණාම, පිට දාරය විතරයි</h2>
+<p>කුහුඹුවා යන්නේ අඳුරු කළ කොටසේ <b>පිට මායිම</b> දිගේ. ඇතුළේ තියෙන කැඩි ඉරි දිගේ යන්නේ නෑ, ඒවා ගණන් ගන්නෙත් නෑ.</p>
+<p>1. ඇඟිල්ලෙන් මායිම වටේ යන්න.<br>2. හමු වෙන දාර එකින් එක ලියාගන්න.<br>3. එක එකේ දිග හොයලා එකතු කරන්න.</p>
+<div class="row" id="mx"></div><p id="mt" aria-live="polite"></p><button class="go" id="mw">කුහුඹුවා යවන්න</button></div>
+<svg id="mf" viewBox="0 0 240 180" role="img" aria-label="කුහුඹුවා සංයුක්ත හැඩයක් වටේ යන රූපය"></svg></div>
+<div class="ex" data-k="mix" style="margin-top:34px"></div></section>
+
+<style>#q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 40px;background:var(--card);border-radius:20px;padding:clamp(18px,3vw,34px);align-items:start}
+#dots{gap:6px}#dots button{min-width:44px;min-height:44px;padding:0;border-radius:50%}#dots .ok{background:light-dark(#1c6b34,#8fe0a4);border-color:light-dark(#1c6b34,#8fe0a4);color:light-dark(#fff,#211018)}#dots [aria-current=true]{outline:3px solid var(--red);outline-offset:2px}
+#an{width:150px;height:48px;border:2px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);font-size:20px;font-weight:700}#ms{font-weight:600;min-height:30px}#ms.ok{color:var(--ok)}#ms.no{color:var(--red)}#so p{margin:0}#hi{border-left:0;font-style:normal}</style>
+<section id="do" class="y"><h2>දැන් ඔබ කරලා බලන්න</h2>
+<p>පොතේ අභ්‍යාස ඔක්කොම මෙතන තියෙනවා. කොළයක ගණන හදලා, පිළිතුර ලියලා පරීක්ෂා කරන්න. වැරදුණාට කමක් නෑ, ඕනෑම වාරයක් උත්සාහ කරන්න.</p>
+<div class="row" id="gr"></div><div class="row" id="dots"></div>
+<div id="q"><svg id="qf" viewBox="0 0 240 180" role="img" aria-label="ප්‍රශ්නයේ රූපය"></svg><div>
+<h3 id="qn"></h3><p id="qt"></p>
+<form id="fm" class="row" style="align-items:center"><label for="an" style="flex-basis:100%">ඔබේ පිළිතුර</label><input id="an" inputmode="decimal" autocomplete="off"><span id="un" style="font-weight:700"></span><button class="go">පරීක්ෂා කරන්න</button></form>
+<p id="ms" role="status"></p>
+<div class="row"><button id="hb">ඉඟියක්</button><button id="sb">විසඳුම බලන්න</button><button id="nx">ඊළඟ ප්‍රශ්නය</button></div>
+<p id="hi" hidden></p><div id="so" hidden></div></div></div>
+<p id="pg" style="font-weight:700;margin-top:18px"></p></section>
+
+<section id="sum"><h2>මතක තියාගන්න කරුණු තුන</h2>
+<div class="two" style="align-items:start"><div><h3>චාප දිග</h3><p class="m">2πr × <span class="f"><span>θ</span><span>360</span></span></p><p>පිට වක්‍ර දාරය විතරයි.</p></div>
+<div><h3>පරිමිතිය</h3><p class="m">2πr × <span class="f"><span>θ</span><span>360</span></span> + 2r</p><p>වක්‍ර දාරය සහ කපපු දාර දෙක.</p></div>
+<div><h3>සංයුක්ත හැඩ</h3><p class="m">පිට දාර සියල්ලේ එකතුව</p><p>ඇතුළේ කැඩි ඉරි ගණන් ගන්නේ නෑ.</p></div></div></section>
+
+<script>{
+const $=i=>document.getElementById(i),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const M=s=>s.replace(/\{([^\/{}]+)\/([^{}]+)\}/g,'<span class="f"><span>$1</span><span>$2</span></span>');
+const n2=x=>String(+x.toFixed(2));
+const P=(x,y,r,a)=>[x+r*Math.cos(a*Math.PI/180),y-r*Math.sin(a*Math.PI/180)].map(v=>+v.toFixed(2));
+const secD=(x,y,r,a,b)=>`M${x} ${y}L${P(x,y,r,a)}A${r} ${r} 0 ${b-a>180?1:0} 0 ${P(x,y,r,b)}Z`;
+const T=(x,y,s,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+const O=(d,x='')=>`<path class="o" d="${d}" fill="var(--fill)" stroke="var(--line)" stroke-width="2.5" stroke-linejoin="round" ${x}/>`;
+const L=(d,dash=1)=>`<path d="${d}" fill="none" stroke="var(--line)" stroke-width="1.6" ${dash?'stroke-dasharray="6 5"':''}/>`;
+// sector auto-fitted into 240x180
+const S=(a,b,o={})=>{const p=[[0,0]];for(let t=a;t<=b;t+=1)p.push(P(0,0,1,t));const X=p.map(v=>v[0]),Y=p.map(v=>v[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);
+ const k=Math.min(160/(x1-x0),118/(y1-y0)),cx=+(120-k*(x0+x1)/2).toFixed(1),cy=+(88-k*(y0+y1)/2).toFixed(1);let s=O(secD(cx,cy,k,a,b));
+ if(o.dia)s+=T(cx,cy+20,o.dia);
+ if(o.r){const e=o.e?b:a,m=P(cx,cy,k*.55,e),q=P(0,0,o.n?17:18,o.n?a+90:o.e?b+90:a-90);s+=T(m[0]+q[0]*1.35,m[1]+q[1]+5,o.r)}
+ if(o.g){const m=P(cx,cy,k*(b-a<50?.6:.4),(a+b)/2);if(b-a!==90)s+=L(`M${P(cx,cy,k*.2,a)}A${k*.2} ${k*.2} 0 ${b-a>180?1:0} 0 ${P(cx,cy,k*.2,b)}`,0);s+=T(m[0],m[1]+5,o.g)}
+ if(b-a===90&&!o.g)s+=L(`M${cx+11} ${cy}v-11h-11`,0);return s};
+const st=l=>O('M145 48H35V132H145A42 42 0 0 0 145 48Z')+L('M145 48V132')+T(90,40,l)+T(30,95,'14','end')+T(30,110,'cm','end');
+const FG={
+ rect:O('M40 45H200V125H40Z')+T(120,37,'20 cm')+T(205,90,'10','start')+T(205,105,'cm','start'),
+ sq:O('M70 35H170V135H70Z')+T(176,90,'7 cm','start'),tri:O('M120 30L180 134H60Z')+L('M85 78l10 6M155 78l-10 6M120 128v12',0)+T(120,158,'12 cm'),
+ notch:O('M50 35H194V71H158V131H50Z')+T(122,27,'12 cm')+T(44,88,'8 cm','end')+T(199,58,'3 cm','start')+T(181,88,'3 cm'),
+ ell:O('M65 25H102V101H177V138H65Z')+T(58,86,'10 cm','end')+T(121,157,'10 cm'),
+ circ:`<circle cx="120" cy="88" r="68" fill="var(--fill)" stroke="var(--line)" stroke-width="2.5"/>`+L('M120 88H188',0)+T(154,80,'7 cm'),
+ cut:O('M50 36H106V78H190V120H106L50 78Z')+L('M50 78V120H106')+T(39,104,'3 cm','end')+T(78,138,'4 cm')+T(148,138,'6 cm')+T(200,104,'3 cm','start')+L('M44 57h12M100 57h12M184 99h12M44 99h12',0),
+ st18:st('18 cm')+T(156,95,'O'),st20:st('20 cm'),
+ cone:O('M68 72L120 42L172 72A52 52 0 0 1 68 72Z')+L('M68 72H172')+T(120,67,'7 cm')+T(84,50,'4 cm','end')+T(158,50,'4 cm','start')+T(120,88,'O'),
+ yin:O('M50 85A70 70 0 0 1 190 85A35 35 0 0 0 120 85A35 35 0 0 1 50 85Z')+L('M50 85H190')+T(85,80,'7 cm')+T(155,102,'7 cm'),
+ eq:O('M115 49.7A110 110 0 0 1 170 145Z')+L('M115 49.7L60 145H170Z',0)+T(115,42,'A')+T(50,155,'B')+T(181,155,'C')+T(115,163,'7 cm'),
+ lens:L('M60 28H180V148H60Z',0)+O('M180 28A120 120 0 0 1 60 148A120 120 0 0 1 180 28Z')+T(50,28,'A')+T(190,28,'B')+T(190,156,'C')+T(50,156,'D')+T(120,20,'10.5 cm')+T(82,72,'F')+T(163,122,'E'),
+ band:O('M115 150H190A150 150 0 0 0 146 44L93 97A75 75 0 0 1 115 150Z')+L('M115 150H40L93 97',0)+T(33,163,'A')+T(115,170,'D')+T(198,163,'R')+T(150,36,'P')+T(86,90,'B')+T(98,124,'C')+T(192,95,'Q')+T(66,145,'45°')+T(78,166,'3.5 cm')+T(155,166,'3.5 cm'),
+ pool:O('M67.5 69A52.5 52.5 0 0 1 172.5 69A21 21 0 0 1 172.5 111A52.5 52.5 0 0 1 67.5 111A21 21 0 0 1 67.5 69Z')+L('M67.5 69H172.5V111H67.5Z')+T(120,62,'35 m')+T(167,95,'14 m','end'),
+ lawn:O('M40 34H200A56 56 0 0 0 200 146H40A56 56 0 0 0 40 34Z')+L('M40 34V146M200 34V146')+T(120,26,'20 m')+T(206,95,'14 m','start'),
+ grill:L('M95 58.4H195L145 145',0)+O('M45 145L95 58.4A100 100 0 0 1 145 145Z','fill-opacity=".55"')+O('M195 58.4L145 145A100 100 0 0 1 95 58.4Z','fill-opacity=".55"')+L('M95 58.4A100 100 0 0 1 145 145',0)+T(95,163,'21 cm')+T(72,137,'60°'),
+ plate:O('M115.5 26H183.5V153.5H107L56 85.5A59.5 59.5 0 0 0 115.5 26Z')+L('M115.5 26H56V153.5H107')+T(48,24,'A')+T(115,18,'B')+T(192,24,'C')+T(192,166,'D')+T(47,166,'E')+T(107,170,'F')+T(46,90,'G')+T(152,18,'15 cm')+T(190,95,'15 cm','start')+T(50,125,'8 cm','end')+T(80,168,'6 cm')
+};
+// shapes recap
+$('shapes').innerHTML=[['ඍජුකෝණාස්‍රය','2 × (දිග + පළල)',O('M30 50H210V130H30Z')+T(120,150,'දිග')+T(120,96,'')],['සමචතුරස්‍රය','4 × පැත්තක දිග',O('M70 30H170V130H70Z')+T(120,150,'පැත්ත')],['ත්‍රිකෝණය','පැති තුනේ එකතුව',O('M85 30L200 132H50Z')],['වෘත්තය','2πr (r = අරය)',`<circle cx="120" cy="84" r="58" fill="var(--fill)" stroke="var(--line)" stroke-width="2.5"/>`+L('M120 84H178',0)+T(149,77,'r')]].map(s=>`<div><svg viewBox="20 15 200 145" aria-hidden="true">${s[2]}</svg><b>${s[0]}</b>${s[1]}</div>`).join('');
+// ant
+const ant=(svg)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML='<path d="M-5-8l3 7M1-8v7M7-8l-3 7M-5 8l3-7M1 8V1M7 8l-3-7M11-1l5-5M11 1l5 5" stroke="#2a1420" stroke-width="1.6" fill="none"/><ellipse cx="-7" rx="6" ry="4.5" fill="#2a1420"/><circle r="3.4" cx="1" fill="#2a1420"/><circle cx="9" r="4" fill="#2a1420"/>';svg.append(g);return g};
+const run=(svg,d,cb,sc=1)=>{svg._s?.();svg.scrollIntoView({block:'nearest',behavior:rm?'auto':'smooth'});const NS='http://www.w3.org/2000/svg',p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke','var(--red)');p.setAttribute('stroke-width',6*sc);p.setAttribute('stroke-linejoin','round');svg.append(p);const g=ant(svg),N=p.getTotalLength();let id,t0;p.setAttribute('stroke-dasharray',N+' '+N);
+ svg._s=()=>{cancelAnimationFrame(id);p.remove();g.remove();svg._s=null};
+ const f=t=>{t0??=t;const u=rm?1:Math.min(1,(t-t0)/6000),q=p.getPointAtLength(u*N),w=p.getPointAtLength(Math.min(N,u*N+1)),v=p.getPointAtLength(Math.max(0,u*N-1));p.setAttribute('stroke-dashoffset',N*(1-u));g.setAttribute('transform',`translate(${q.x} ${q.y}) rotate(${Math.atan2(w.y-v.y,w.x-v.x)*180/Math.PI}) scale(${sc})`);cb?.(u);if(u<1)id=requestAnimationFrame(f)};id=requestAnimationFrame(f)};
+// hero pizza
+const top=[];for(let i=0;i<20;i++)top.push([18+i*18,[.7,.42,.8,.58][i%4]]);
+let path;const hero=()=>{const pz=$('pz');pz._s?.();const a=+$('ang').value,r=+$('rad').value,R=95+(r-7)*5.4,arc=44*r/7*a/360;path=secD(200,200,R,0,a);
+ $('oa').textContent=a+'°';$('or').textContent=r+' cm';$('d1').textContent=$('d3').textContent=r+' cm';$('d2').textContent=n2(arc)+' cm';$('d4').textContent=n2(arc+2*r)+' cm';
+ pz.innerHTML=`<clipPath id="cp"><path d="${path}"/></clipPath><circle cx="200" cy="204" r="194" fill="light-dark(#e0a91c,#2c131d)"/><circle cx="200" cy="200" r="190" fill="light-dark(#fff,#6b3546)"/><circle cx="200" cy="200" r="${R}" fill="none" stroke="light-dark(#a98a94,#c79aa8)" stroke-width="2" stroke-dasharray="7 7"/>
+ <g opacity=".2"><circle cx="200" cy="200" r="${R}" fill="#b8691f"/><circle cx="200" cy="200" r="${R-13}" fill="#ffc94a"/></g><g clip-path="url(#cp)"><circle cx="200" cy="200" r="${R}" fill="#b8691f"/><circle cx="200" cy="200" r="${R-13}" fill="#d63a22"/><circle cx="200" cy="200" r="${R-19}" fill="#ffc94a"/>${top.map(([t,k],i)=>{const q=P(200,200,R*k,t);return i%3==1?`<path d="M${q[0]-9} ${q[1]}q9-12 18 0q-9 12-18 0" fill="#3f7d33" transform="rotate(${t*2} ${q})"/>`:`<circle cx="${q[0]}" cy="${q[1]}" r="${R*.085}" fill="#b32a1c"/><circle cx="${q[0]-R*.02}" cy="${q[1]-R*.02}" r="${R*.055}" fill="#d9503a"/>`}).join('')}</g>
+ <path d="${path}" fill="none" stroke="#2a1420" stroke-width="2.5" stroke-linejoin="round"/>`};
+$('ang').oninput=$('rad').oninput=hero;hero();
+$('walk').onclick=()=>{const a=+$('ang').value,r=+$('rad').value,p=44*r/7*a/360+2*r;run($('pz'),path,u=>$('d4').textContent=n2(p*u)+' cm',1.5)};
+// parts
+{const d=secD(90,215,185,0,65),m=P(90,215,185,32),q=P(90,215,95,65);$('pf').innerHTML=O(d)+`<path d="M275 215A185 185 0 0 0 ${P(90,215,185,65)}" fill="none" stroke="var(--red)" stroke-width="8"/>`+L(`M135 215A45 45 0 0 0 ${P(90,215,45,65)}`,0)+T(150,185,'θ')+T(180,238,'අරය (r)')+T(q[0]-12,q[1],'අරය (r)','end')+T(m[0]+12,m[1]-4,'චාපය','start')+T(84,235,'කේන්ද්‍රය','middle')}
+// fraction presets
+const pr=[[180,'180','360','1','2','භාගයක්'],[90,'90','360','1','4','හතරෙන් එකක්'],[120,'120','360','1','3','තුනෙන් එකක්'],[270,'270','360','3','4','හතරෙන් තුනක්'],[60,'60','360','1','6','හයෙන් එකක්'],[45,'45','360','1','8','අටෙන් එකක්']];
+$('pre').innerHTML=pr.map((p,i)=>`<button data-i="${i}">${p[0]}°</button>`).join('');
+const pick=i=>{const p=pr[i];[...$('pre').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('ba').style.width=p[0]/3.6+'%';$('fr').innerHTML=M(`{${p[1]}/360} = {${p[3]}/${p[4]}}`)+' → වටයෙන් '+p[5];
+ $('af').innerHTML=`<circle cx="120" cy="90" r="78" fill="none" stroke="var(--line)" stroke-dasharray="6 6"/>`+O(secD(120,90,78,0,p[0]))+`<path d="M198 90A78 78 0 ${p[0]>180?1:0} 0 ${P(120,90,78,p[0])}" fill="none" stroke="var(--red)" stroke-width="7"/>`+T(P(120,90,42,p[0]/2)[0],P(120,90,42,p[0]/2)[1]+5,p[0]+'°')};
+$('pre').onclick=e=>e.target.dataset.i&&pick(+e.target.dataset.i);pick(0);
+// worked examples
+const EX={arc:[
+{t:'කෝණය 45°, අරය 7 cm. චාපය වටයෙන් කොපමණ කොටසක්ද? චාප දිග කීයද?',f:S(0,45,{r:'7 cm',g:'45°'}),s:[['මුලින්ම කොටස හොයමු.','{45/360} = {1/8}'],['සූත්‍රයට දාමු.','2 × {22/7} × 7 × {1/8}'],['7 සහ 7 කැපෙනවා. 2 × 22 = 44.','{44/8} = 5.5'],['පිළිතුර:','චාප දිග = 5.5 cm']]},
+{t:'කෝණය 120°, චාප දිග 44 cm. අරය කීයද?',f:S(-30,90,{g:'120°'}),s:[['මෙදා හොයන්නේ අරය. ඒ නිසා එය r කියලා තියාගමු. කොටස:','{120/360} = {1/3}'],['දන්න දේවල් සූත්‍රයට දාමු.','44 = 2 × {22/7} × r × {1/3}'],['දකුණු පැත්ත සුළු කරමු.','44 = {44r/21}'],['පැති දෙකම 21න් ගුණ කරලා 44න් බෙදමු.','r = {44 × 21/44} = 21'],['පිළිතුර:','අරය = 21 cm']]},
+{t:'අරය 9 cm, චාප දිග 11 cm. කේන්ද්‍ර කෝණය කීයද?',f:S(0,70,{r:'9 cm',g:'θ'}),s:[['හොයන්නේ කෝණය. එය θ කියලා ගමු.','11 = 2 × {22/7} × 9 × {θ/360}'],['θ තනි කරමු: බෙදලා තියෙන ඒවා අනිත් පැත්තට ගුණ වෙලා යනවා.','θ = {11 × 360 × 7/2 × 22 × 9}'],['කපලා සුළු කරමු. 27720 ÷ 396','θ = 70'],['පිළිතුර:','කේන්ද්‍ර කෝණය = 70°']]}],
+peri:[
+{t:'කෝණය 120°, අරය 21 cm. පරිමිතිය කීයද?',f:S(-30,90,{r:'21 cm',g:'120°'}),s:[['මුලින්ම චාප දිග.','2 × {22/7} × 21 × {120/360} = 44 cm'],['දැන් අර දෙක.','2 × 21 = 42 cm'],['එකතු කරමු.','44 + 42 = 86'],['පිළිතුර:','පරිමිතිය = 86 cm']]},
+{t:'වෘත්තයකින් තුනෙන් දෙකක් වන පෙත්තක පරිමිතිය 260 cm. අරය කීයද?',f:S(-30,210,{g:'240°'}),s:[['අරය r කියලා ගමු. චාප දිග:','2 × {22/7} × r × {2/3} = {88r/21}'],['පරිමිතිය = චාප දිග + 2r','{88r/21} + 2r = 260'],['භාගය අයින් කරන්න, හැම පදයක්ම 21න් ගුණ කරමු.','88r + 42r = 260 × 21'],['එකතු කරලා 130න් බෙදමු.','r = {260 × 21/130} = 42'],['පිළිතුර:','අරය = 42 cm']]}],
+mix:[
+{t:'දිග 20 cm, පළල 14 cm ඍජුකෝණාස්‍රයකට අර්ධ වෘත්තයක් සවි කරලා. පරිමිතිය කීයද?',f:FG.st20,s:[['වටේ යමු: උඩ 20, වක්‍ර දාරය, යට 20, වම 14. කැඩි ඉර ගණන් ගන්නේ නෑ.','20 + චාපය + 20 + 14'],['අර්ධ වෘත්තයේ විෂ්කම්භය 14, ඒ නිසා අරය 7.','{1/2} × 2 × {22/7} × 7 = 22 cm'],['එකතු කරමු.','20 + 22 + 20 + 14 = 76'],['පිළිතුර:','පරිමිතිය = 76 cm']]},
+{t:'පැත්තක් 15 cm සමචතුරස්‍ර තහඩුවකින් කොටස් දෙකක් කපලා. AB = AG. ඉතිරි BCDFG කොටසේ පරිමිතිය කීයද?',f:FG.plate,s:[['වටේ යමු. දාර පහක් තියෙනවා.','BC + CD + DF + FG + GB චාපය'],['FG: සෘජුකෝණී ත්‍රිකෝණයේ දිගම පැත්ත (පයිතගරස්).','FG² = 8² + 6² = 100, FG = 10 cm'],['AG = 15 − 8 = 7. ඒ නිසා GB චාපයේ අරය 7, කෝණය 90°.','2 × {22/7} × 7 × {90/360} = 11 cm'],['ඉතිරි කෙළින් දාර.','BC = 15 − 7 = 8,  DF = 15 − 6 = 9,  CD = 15'],['ඔක්කොම එකතු කරමු.','8 + 15 + 9 + 10 + 11 = 53'],['පිළිතුර:','පරිමිතිය = 53 cm']]}]};
+document.querySelectorAll('.ex').forEach(el=>{el.innerHTML=EX[el.dataset.k].map((e,i)=>`<div class="e"><svg viewBox="0 0 240 180" aria-hidden="true">${e.f}</svg><div><p><b>නිදසුන ${i+1}.</b> ${e.t}</p><ol>${e.s.map((s,j)=>`<li ${j?'hidden':''}>${s[0]}<span class="m">${M(s[1])}</span></li>`).join('')}</ol><button>ඊළඟ පියවර</button></div></div>`).join('');
+ el.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const li=[...b.parentElement.querySelectorAll('li')],h=li.filter(x=>x.hidden);if(h.length){h[0].hidden=false;if(h.length==1)b.textContent='මුල සිට බලන්න'}else{li.forEach((x,j)=>x.hidden=j>0);b.textContent='ඊළඟ පියවර'}}});
+// compound walker
+const MX=[['උමං හැඩය','st20','කෙළින් දාර 3යි, චාප 1යි. මැද කැඩි ඉර ගණන් ගන්නේ නෑ.'],['පොකුණ','pool','චාප 4යි. කෙළින් දාර එකක්වත් නෑ!'],['කොළය','lens','සමාන චාප 2යි. සමචතුරස්‍රයේ පැති ගණන් ගන්නේ නෑ.'],['පටිය','band','කෙළින් දාර 2යි, චාප 2යි (ලොකු එකක්, පොඩි එකක්).']];let mi=0;
+$('mx').innerHTML=MX.map((m,i)=>`<button data-i="${i}">${m[0]}</button>`).join('');const mp=i=>{mi=i;$('mf')._s?.();$('mf').innerHTML=FG[MX[i][1]];$('mt').textContent=MX[i][2];[...$('mx').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i))};
+$('mx').onclick=e=>e.target.dataset.i&&mp(+e.target.dataset.i);mp(0);$('mw').onclick=()=>run($('mf'),$('mf').querySelector('.o').getAttribute('d'),null,.9);
+// questions: t text, f figure, a answer, u unit, h hint, s solution lines, w common wrong answers
+const arcQ=(n,f,r,th,a,s,h)=>({n,t:`චාප දිග සොයන්න. (අරය ${r} cm, කෝණය ${th}°)`,f,a,u:'cm',h:h||`පෙත්ත වටයෙන් ${th}/360 ක කොටසක්. මුලින්ම ඒ භාගය සුළු කරන්න.`,s,w:[[a+2*r,'ඔබ අර දෙකත් එකතු කරලා. මෙතන අහන්නේ චාප දිග විතරයි.'],[44*r/7,'මේ මුළු වෘත්තයේ පරිධිය. පෙත්තේ කොටසෙන් ගුණ කරන්න.']]});
+const perQ=(n,f,r,th,a,s,h)=>({n,t:`පරිමිතිය සොයන්න. (අරය ${r} cm, කෝණය ${th}°)`,f,a,u:'cm',h:h||'චාප දිග හොයලා, 2r එකතු කරන්න.',s,w:[[a-2*r,'චාප දිග හරි! දැන් අර දෙක (2r) එකතු කරන්න.'],[a-r,'අරයක් අඩුයි. කපපු දාර දෙකක් තියෙනවා.']]});
+const G=[['පුනරීක්ෂණ',[
+{n:'1 (i)',t:'ඍජුකෝණාස්‍රයේ පරිමිතිය සොයන්න.',f:FG.rect,a:60,u:'cm',h:'දිග සහ පළල එකතු කරලා 2න් ගුණ කරන්න.',s:['2 × (20 + 10)','= 60 cm'],w:[[30,'දිග දෙකක්, පළල දෙකක් තියෙනවා. 2න් ගුණ කරන්න.'],[200,'මේ වර්ගඵලය. පරිමිතිය කියන්නේ වටේ දුර.']]},
+{n:'1 (ii)',t:'සමචතුරස්‍රයේ පරිමිතිය සොයන්න.',f:FG.sq,a:28,u:'cm',h:'පැති හතරම සමානයි.',s:['4 × 7 = 28 cm'],w:[[49,'මේ වර්ගඵලය. පරිමිතිය 4 × පැත්ත.']]},
+{n:'1 (iii)',t:'පැති තුනම සමාන ත්‍රිකෝණයේ පරිමිතිය සොයන්න.',f:FG.tri,a:36,u:'cm',h:'පැතිවල පොඩි ඉරි තියෙන්නේ ඒවා සමාන නිසා.',s:['3 × 12 = 36 cm']},
+{n:'1 (iv)',t:'රූපයේ පරිමිතිය සොයන්න.',f:FG.notch,a:40,u:'cm',h:'දිග නොදුන් පැති දෙක: යට = 12 − 3, දකුණේ පහළ = 8 − 3.',s:['යට දාරය = 12 − 3 = 9','දකුණේ පහළ දාරය = 8 − 3 = 5','12 + 3 + 3 + 5 + 9 + 8 = 40 cm'],w:[[26,'දිග ලියලා නැති පැති දෙකකුත් තියෙනවා.']]},
+{n:'1 (v)',t:'රූපයේ පරිමිතිය සොයන්න.',f:FG.ell,a:40,u:'cm',h:'සිරස් කෙටි දාර දෙක එකතු කළොත් 10යි. තිරස් කෙටි දාර දෙකත් එහෙමයි.',s:['තිරස් දාර: 10 + 10 = 20','සිරස් දාර: 10 + 10 = 20','20 + 20 = 40 cm']},
+{n:'1 (vi)',t:'වෘත්තයේ පරිමිතිය (පරිධිය) සොයන්න.',f:FG.circ,a:44,u:'cm',h:'2πr. π = 22/7',s:['2 × {22/7} × 7','= 44 cm'],w:[[22,'2න් ගුණ කරන්න අමතක වුණා.'],[154,'මේ වර්ගඵලය (πr²). පරිධිය 2πr.']]},
+{n:'2',t:'අඳුරු කළ කොටසේ පරිමිතිය සොයන්න.',f:FG.cut,a:30,u:'cm',h:'ඇල දාරය පයිතගරස්ගෙන් හොයන්න: 3 සහ 4. කැඩි ඉරි ගණන් ගන්න එපා.',s:['ඇල දාරය² = 3² + 4² = 25, එනම් 5 cm','වටේ: 3 + 4 + 3 + 6 + 3 + 6 + 5','= 30 cm'],w:[[32,'කැඩි ඉරි දෙක (3 සහ 4) වෙනුවට ඇල දාරය (5) ගන්න.']]}]],
+['1.1 චාප දිග',[
+arcQ('(i)',S(0,180,{dia:'28 cm'}),14,180,44,['විෂ්කම්භය 28, අරය = 14','2 × {22/7} × 14 × {1/2}','= 44 cm'],'28 cm විෂ්කම්භයයි. අරය එයින් භාගයයි. කෝණය 180°.'),
+arcQ('(ii)',S(0,90,{r:'7 cm'}),7,90,11,['2 × {22/7} × 7 × {1/4}','= {44/4} = 11 cm']),
+arcQ('(iii)',S(-30,90,{r:'21 cm',g:'120°'}),21,120,44,['2 × {22/7} × 21 × {1/3}','= {132/3} = 44 cm']),
+arcQ('(iv)',S(234,270,{r:'3.5 cm',e:1,g:'36°'}),3.5,36,2.2,['{36/360} = {1/10}','2 × {22/7} × 3.5 × {1/10}','= {22/10} = 2.2 cm']),
+arcQ('(v)',S(90,330,{r:'35 cm',g:'240°'}),35,240,440/3,['{240/360} = {2/3}','2 × {22/7} × 35 × {2/3} = 220 × {2/3}','= {440/3} ≈ 146.67 cm']),
+arcQ('(vi)',S(-60,240,{r:'10.5',g:'300°',n:1}),10.5,300,55,['පෙත්තේ කෝණය = 360 − 60 = 300°','{300/360} = {5/6}','2 × {22/7} × 10.5 × {5/6} = 66 × {5/6}','= 55 cm'],'පොතේ රූපයේ කපලා අයින් කළ කෝණය 60° කියලා තියෙනවා. ඉතිරි කෝණය 360 − 60 = 300°.')]],
+['1.2 පරිමිතිය',[
+perQ('1 (i)',S(0,180,{dia:'14 cm'}),7,180,36,['අරය = 14 ÷ 2 = 7','චාප දිග = 2 × {22/7} × 7 × {1/2} = 22','22 + 14 = 36 cm']),
+perQ('1 (ii)',S(0,90,{r:'14 cm'}),14,90,50,['චාප දිග = 2 × {22/7} × 14 × {1/4} = 22','22 + 2 × 14 = 50 cm']),
+perQ('1 (iii)',S(-30,30,{r:'21 cm',e:1,g:'60°'}),21,60,64,['චාප දිග = 2 × {22/7} × 21 × {1/6} = 22','22 + 2 × 21 = 64 cm']),
+perQ('1 (iv)',S(-20,180,{r:'7 cm',e:1,g:'200°'}),7,200,14+220/9,['{200/360} = {5/9}','චාප දිග = 44 × {5/9} = {220/9} ≈ 24.44','24.44 + 14 ≈ 38.44 cm']),
+{n:'2 (i)',t:'කේන්ද්‍ර කෝණය 180°, පරිමිතිය 180 cm. අරය සොයන්න.',f:S(0,180,{g:'180°'}),a:35,u:'cm',h:'අරය r ගන්න. 22r/7 + 2r = 180',s:['චාප දිග = 2 × {22/7} × r × {1/2} = {22r/7}','{22r/7} + 2r = 180','22r + 14r = 180 × 7','36r = 1260','r = 35 cm'],w:[[70,'මේ විෂ්කම්භය. අරය එයින් භාගයයි.']]},
+{n:'2 (ii)',t:'කේන්ද්‍ර කෝණය 120°, පරිමිතිය 43 cm. අරය සොයන්න.',f:S(-30,90,{g:'120°'}),a:10.5,u:'cm',h:'චාප දිග = 44r/21. ඊට 2r එකතු කළාම 43යි.',s:['චාප දිග = 2 × {22/7} × r × {1/3} = {44r/21}','{44r/21} + 2r = 43','44r + 42r = 43 × 21','86r = 903','r = 10.5 cm'],w:[[21,'මේ විෂ්කම්භය. අරය එයින් භාගයයි.']]},
+{n:'3 (i)',t:'පරිමිතිය 64 cm, අරය 21 cm. කේන්ද්‍ර කෝණය සොයන්න.',f:S(0,60,{r:'21 cm',g:'θ'}),a:60,u:'°',h:'මුලින්ම පරිමිතියෙන් අර දෙක අඩු කරලා චාප දිග හොයන්න.',s:['චාප දිග = 64 − 42 = 22 cm','2 × {22/7} × 21 × {θ/360} = 22','132 × {θ/360} = 22','θ = {22 × 360/132} = 60°']},
+{n:'3 (ii)',t:'පරිමිතිය 53 cm, අරය 21 cm. කේන්ද්‍ර කෝණය සොයන්න.',f:S(0,30,{r:'21 cm',g:'θ'}),a:30,u:'°',h:'චාප දිග = 53 − 2 × 21',s:['චාප දිග = 53 − 42 = 11 cm','132 × {θ/360} = 11','θ = {11 × 360/132} = 30°']}]],
+['1.3 සංයුක්ත හැඩ',[
+{n:'1 (i)',t:'රූපයේ පරිමිතිය සොයන්න.',f:FG.st18,a:72,u:'cm',h:'අර්ධ වෘත්තයේ අරය 7. කැඩි ඉර එකතු කරන්න එපා.',s:['චාප දිග = {1/2} × 2 × {22/7} × 7 = 22','18 + 22 + 18 + 14 = 72 cm'],w:[[86,'මැද කැඩි ඉරත් එකතු වෙලා. එය ඇතුළේ තියෙන්නේ.']]},
+{n:'1 (ii)',t:'රූපයේ පරිමිතිය සොයන්න. (අර්ධ වෘත්තයේ විෂ්කම්භය 7 cm)',f:FG.cone,a:19,u:'cm',h:'අරය 3.5. උඩ 4 cm පැති දෙකක් තියෙනවා.',s:['චාප දිග = {1/2} × 2 × {22/7} × 3.5 = 11','11 + 4 + 4 = 19 cm'],w:[[26,'7 cm කැඩි ඉර ගණන් ගන්න එපා.'],[15,'4 cm පැති දෙකක් තියෙනවා.']]},
+{n:'2 (i)',t:'අරය 7 cm වන ලොකු අර්ධ වෘත්තයේ චාප දිග සොයන්න.',f:FG.yin,a:22,u:'cm',h:'වටයෙන් භාගයයි.',s:['{1/2} × 2 × {22/7} × 7 = 22 cm']},
+{n:'2 (ii)',t:'විෂ්කම්භය 7 cm වන පොඩි අර්ධ වෘත්තයේ චාප දිග සොයන්න.',f:FG.yin,a:11,u:'cm',h:'අරය 7 නෙවෙයි, 3.5යි.',s:['අරය = 3.5 cm','{1/2} × 2 × {22/7} × 3.5 = 11 cm'],w:[[22,'7 cm විෂ්කම්භයයි. අරය 3.5.']]},
+{n:'2 (iii)',t:'අඳුරු කළ කොටසේ පරිමිතිය සොයන්න.',f:FG.yin,a:44,u:'cm',h:'වටේ යන්න: ලොකු චාප 1යි, පොඩි චාප 2යි.',s:['22 + 11 + 11 = 44 cm'],w:[[33,'පොඩි චාප දෙකක් තියෙනවා: කපපු එකයි, අලවපු එකයි.']]},
+{n:'3 (i)',t:'ABC පැත්තක් 7 cm සමපාද ත්‍රිකෝණයක්. B කේන්ද්‍රය කරගත් කේන්ද්‍රික ඛණ්ඩයේ AC චාප දිග සොයන්න.',f:FG.eq,a:22/3,u:'cm',h:'සමපාද ත්‍රිකෝණයක හැම කෝණයක්ම 60°. අරය 7.',s:['2 × {22/7} × 7 × {60/360}','= {44/6} = {22/3} ≈ 7.33 cm']},
+{n:'3 (ii)',t:'අඳුරු කළ කොටසේ පරිමිතිය සොයන්න.',f:FG.eq,a:43/3,u:'cm',h:'දාර දෙකයි: AC චාපය සහ AC කෙළින් දාරය.',s:['7.33 + 7 ≈ 14.33 cm'],w:[[64/3,'අඳුරු කොටසට අයිති AC චාපය සහ AC රේඛාව විතරයි.']]},
+{n:'4',t:'ABED සහ CDFB කේන්ද්‍රික ඛණ්ඩ දෙකක්. AB = 10.5 cm. අඳුරු කළ කොටසේ පරිමිතිය සොයන්න.',f:FG.lens,a:33,u:'cm',h:'සමාන චාප දෙකක්. එක එකේ කෝණය 90°, අරය 10.5.',s:['එක චාපයක් = 2 × {22/7} × 10.5 × {1/4} = 16.5','2 × 16.5 = 33 cm'],w:[[16.5,'මේ එක චාපයක් විතරයි. දෙකක් තියෙනවා.']]},
+{n:'5',t:'APQR ලොකු පෙත්තේ පරිමිතිය, අඳුරු කළ කොටසේ පරිමිතියට වඩා කොපමණ වැඩිද?',f:FG.band,a:4.25,u:'cm',h:'ලොකු පෙත්තේ අරය 3.5 + 3.5 = 7. පරිමිති දෙක වෙන වෙනම හොයලා අඩු කරන්න.',s:['ලොකු චාපය = 44 × {45/360} = 5.5','ලොකු පෙත්ත = 5.5 + 7 + 7 = 19.5','පොඩි චාපය = 22 × {45/360} = 2.75','අඳුරු කොටස = 5.5 + 2.75 + 3.5 + 3.5 = 15.25','වෙනස = 19.5 − 15.25 = 4.25 cm']}]],
+['මිශ්‍ර අභ්‍යාස',[
+{n:'1',t:'අරය 21 cm වෘත්ත තහඩුවකින් 120° පෙත්තක් කපා ඉවත් කළා. ඉතිරි කොටසේ පරිමිතිය සොයන්න.',f:S(-30,210,{r:'21 cm',g:'240°'}),a:130,u:'cm',h:'ඉතිරි කෝණය = 360 − 120 = 240°.',s:['ඉතිරි කෝණය = 240°','චාප දිග = 2 × {22/7} × 21 × {240/360} = 88','88 + 42 = 130 cm (පොතේ පෙන්වන්න කියපු පිළිතුරමයි)'],w:[[88,'චාප දිග හරි! දැන් 2r එකතු කරන්න.'],[86,'මේ කපපු කොටසේ පරිමිතිය. ඉතිරි කෝණය 240°.']]},
+{n:'2 (i)',t:'අර්ධ වෘත්ත හතරක් මායිම් වූ පොකුණේ පරිමිතිය සොයන්න.',f:FG.pool,a:154,u:'m',h:'අර්ධ වෘත්ත දෙකක් = එක වෘත්තයක්. විෂ්කම්භ 35 සහ 14.',s:['ලොකු දෙක එකතුව = 2 × {22/7} × 17.5 = 110','පොඩි දෙක එකතුව = 2 × {22/7} × 7 = 44','110 + 44 = 154 m'],w:[[308,'35 සහ 14 විෂ්කම්භ. අරය ඒවායෙන් භාගයයි.'],[252,'ඇතුළේ කැඩි ඉරි ගණන් ගන්න එපා.']]},
+{n:'2 (ii)',t:'පොකුණ වටේ වැටක් ගහන්න මීටරයකට රු. 5000ක් යනවා. මුළු වියදම කීයද?',f:FG.pool,a:770000,u:'රු.',x:1,h:'පරිමිතිය × 5000',s:['154 × 5000','= රු. 770 000']},
+{n:'3 (i)',t:'දෙකෙළවර අර්ධ වෘත්ත මල් පාත්ති දෙකක් තියෙන ඉඩමේ, තණකොළ කොටසේ (අඳුරු) පරිමිතිය සොයන්න.',f:FG.lawn,a:84,u:'m',h:'කෙළින් දාර දෙකක් සහ අරය 7 m අර්ධ වෘත්ත චාප දෙකක්.',s:['චාප දෙක = 2 × {22/7} × 7 = 44','20 + 20 + 44 = 84 m'],w:[[68,'පැතිවල තියෙන්නේ කෙළින් දාර නෙවෙයි, චාප.'],[62,'චාප දෙකක් තියෙනවා.']]},
+{n:'3 (ii)',t:'තණකොළ කොටස වටේට දිග 25 cm ගඩොල් අල්ලනවා. අවම වශයෙන් ගඩොල් කීයක් ඕනද?',f:FG.lawn,a:336,u:'ගඩොල්',x:1,h:'මුලින්ම මීටර් සෙන්ටිමීටර කරන්න: 84 m = 8400 cm.',s:['84 m = 8400 cm','8400 ÷ 25 = 336']},
+{n:'4',t:'සමාන පෙති දෙකකින් හදපු ජනේල ග්‍රිල් එකට ඕන මුළු කම්බි දිග සොයන්න.',f:FG.grill,a:128,u:'cm',h:'එක පෙත්තක පරිමිතිය හොයලා 2න් ගුණ කරන්න. චාප දෙකම වෙන වෙනම කම්බි.',s:['එක චාපයක් = 2 × {22/7} × 21 × {60/360} = 22','එක පෙත්තක් = 22 + 42 = 64','2 × 64 = 128 cm','ඒ නිසා සාදන්නාගේ ප්‍රකාශය සත්‍යයි.'],w:[[64,'මේ එක පෙත්තක් විතරයි. පෙති දෙකක් තියෙනවා.']]}]]];
+let z={g:1,i:0,ok:{},d:{}};try{const o=JSON.parse(localStorage.getItem('sector10'));if(o&&G[o.g]?.[1][o.i])z={ok:{},d:{},...o}}catch{}
+const save=()=>{try{localStorage.setItem('sector10',JSON.stringify(z))}catch{}},Q=()=>G[z.g][1][z.i],K=(g=z.g,i=z.i)=>g+'-'+i,all=G.reduce((a,g)=>a+g[1].length,0);
+const nav=()=>{$('gr').innerHTML=G.map((g,i)=>`<button data-i="${i}" aria-pressed="${i==z.g}">${g[0]} (${g[1].filter((_,j)=>z.ok[K(i,j)]).length}/${g[1].length})</button>`).join('');$('dots').innerHTML=G[z.g][1].map((q,i)=>`<button data-i="${i}" class="${z.ok[K(z.g,i)]?'ok':''}" aria-current="${i==z.i}" aria-label="ප්‍රශ්න ${q.n}">${i+1}</button>`).join('');const c=Object.keys(z.ok).length;$('pg').textContent=c==all?`නියමයි! ප්‍රශ්න ${all}ම හරි.`:`හරි ගිය ප්‍රශ්න: ${all}න් ${c}`};
+const say=(t,c='')=>{$('ms').textContent=t;$('ms').className=c};
+const show=()=>{const q=Q();nav();$('qf').innerHTML=q.f;$('qn').textContent=G[z.g][0]+' · '+q.n;$('qt').textContent=q.t;$('un').textContent=q.u;$('an').value=z.d[K()]||'';say(z.ok[K()]?'මේක ඔබ හරියට කරලා තියෙනවා.':'',z.ok[K()]?'ok':'');$('hi').hidden=$('so').hidden=true;$('hi').innerHTML='<b>ඉඟිය:</b> '+q.h.replace(/(\d+r?)\/(\d+)/g,(_,a,b)=>M(`{${a}/${b}}`));$('so').innerHTML='<b>විසඳුම</b>'+q.s.map(s=>`<p class="m">${M(s)}</p>`).join('');save()};
+const val=s=>{s=s.trim().replace(/[,\s](?=\d{3}(\D|$))/g,'').replace(',','.').replace(/[^\d.\/ ]/g,'').trim();const m=s.match(/^(?:(\d+)\s+)?(\d+(?:\.\d+)?)\/(\d+)$/);return m?(+(m[1]||0))+m[2]/m[3]:s?Number(s):NaN};
+$('gr').onclick=e=>{const b=e.target.closest('button');if(b){z.g=+b.dataset.i;z.i=0;show()}};$('dots').onclick=e=>{const b=e.target.closest('button');if(b){z.i=+b.dataset.i;show()}};
+$('an').oninput=()=>{z.d[K()]=$('an').value;save()};
+$('fm').onsubmit=e=>{e.preventDefault();const q=Q(),v=val($('an').value),near=(a,b)=>Math.abs(a-b)<=(q.x?0:Math.max(.02,b*.004));if(isNaN(v))return say('අංකයක් ලියන්න. උදා: 5.5 හෝ 22/3','no');if(near(v,q.a)){z.ok[K()]=1;save();nav();say('හරි! ඔබට පුළුවන්.','ok')}else{const w=(q.w||[]).find(w=>near(v,w[0]));say(w?w[1]:'තව ටිකක්. ආයෙත් ගණන බලන්න, නැත්නම් ඉඟිය ගන්න.','no')}};
+$('hb').onclick=()=>$('hi').hidden=!$('hi').hidden;$('sb').onclick=()=>$('so').hidden=!$('so').hidden;
+$('nx').onclick=()=>{if(z.i<G[z.g][1].length-1)z.i++;else{z.g=(z.g+1)%G.length;z.i=0}show()};show();
+addEventListener('claude:export',e=>e.detail.setRows('#dots',G.flatMap(g=>g[1].map(q=>({'අභ්‍යාසය':g[0]+' '+q.n,'ප්‍රශ්නය':q.t,'පිළිතුර':n2(q.a)+' '+q.u})))));
+}</script></body></html>
